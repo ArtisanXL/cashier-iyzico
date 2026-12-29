@@ -1,59 +1,27 @@
-# Laravel Cashier driver for Iyzico payments
+# Laravel Cashier driver for iyzico
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/artisanxl/cashier-iyzico.svg?style=flat-square)](https://packagist.org/packages/artisanxl/cashier-iyzico)
-[![GitHub Tests Action Status](https://github.com/spatie/package-cashier-iyzico-laravel/actions/workflows/run-tests.yml/badge.svg)](https://github.com/artisanxl/cashier-iyzico/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://github.com/spatie/package-cashier-iyzico-laravel/actions/workflows/fix-php-code-style-issues.yml/badge.svg)](https://github.com/artisanxl/cashier-iyzico/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
-[![Total Downloads](https://img.shields.io/packagist/dt/artisanxl/cashier-iyzico.svg?style=flat-square)](https://packagist.org/packages/artisanxl/cashier-iyzico)
+Subscriptions and one-off payments through [iyzico](https://www.iyzico.com), with an API modelled on Laravel Cashier.
 
-This is where your description should go. Limit it to a paragraph or two. Consider adding a small example.
+> **Status: early development.** Not published on Packagist yet. The API can change without notice, so don't use it in production.
 
-## Support us
+## What works today
 
-[<img src="https://github-ads.s3.eu-central-1.amazonaws.com/cashier-iyzico.jpg?t=1" width="419px" />](https://spatie.be/github-ad-click/cashier-iyzico)
+- Subscriptions on a `Billable` model: create, swap, cancel, resume and trial days
+- One-off charges, 3D Secure and refunds
+- A webhook route with signature verification that updates subscriptions and transactions
+- Events for subscription and payment changes, and dedicated exceptions
 
-We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
+## Requirements
 
-We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
+PHP 8.4 and Laravel 11, 12 or 13.
 
-## Installation
+## Configuration
 
-You can install the package via composer:
-
-```bash
-composer require artisanxl/cashier-iyzico
-```
-
-You can publish and run the migrations with:
-
-```bash
-php artisan vendor:publish --tag="cashier-iyzico-migrations"
-php artisan migrate
-```
-
-You can publish the config file with:
-
-```bash
-php artisan vendor:publish --tag="cashier-iyzico-config"
-```
-
-This is the contents of the published config file:
-
-```php
-return [
-];
-```
-
-Optionally, you can publish the views using
-
-```bash
-php artisan vendor:publish --tag="cashier-iyzico-views"
-```
-
-## Usage
-
-```php
-$cashierIyzico = new ArtisanXL\CashierIyzico();
-echo $cashierIyzico->echoPhrase('Hello, ArtisanXL!');
+```dotenv
+CASHIER_IYZICO_API_KEY=
+CASHIER_IYZICO_API_SECRET=
+CASHIER_IYZICO_WEBHOOK_SECRET=
+CASHIER_IYZICO_BASE_URL=https://sandbox-api.iyzipay.com
 ```
 
 ## Testing
@@ -62,23 +30,6 @@ echo $cashierIyzico->echoPhrase('Hello, ArtisanXL!');
 composer test
 ```
 
-## Changelog
-
-Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
-
-## Contributing
-
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
-
-## Security Vulnerabilities
-
-Please review [our security policy](../../security/policy) on how to report security vulnerabilities.
-
-## Credits
-
-- [Mertcan Dinler](https://github.com/ArtisanXL)
-- [All Contributors](../../contributors)
-
 ## License
 
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+MIT. See [LICENSE.md](LICENSE.md).
